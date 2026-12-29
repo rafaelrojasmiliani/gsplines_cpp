@@ -5,10 +5,8 @@
 namespace gsplines::basis {
 
 namespace {
-constexpr double kSqrt2Over4 = 0.35355339059327379;
-
 inline double compute_k(double _alpha) {
-  return kSqrt2Over4 * std::sqrt(std::sqrt(_alpha / (1.0 - _alpha)));
+  return (std::sqrt(2.0) / 4.0) * std::sqrt(std::sqrt(_alpha / (1.0 - _alpha)));
 }
 }  // namespace
 
@@ -47,13 +45,12 @@ void Basis0101::eval_on_window(
   double k = compute_k(alpha);
   double p = _tau * k * _s;
   double expp = std::exp(p);
-  double inv_expp = 1.0 / expp;
   double cosp = std::cos(p);
   double sinp = std::sin(p);
   _buff[0] = expp * cosp;
   _buff[1] = expp * sinp;
-  _buff[2] = cosp * inv_expp;
-  _buff[3] = sinp * inv_expp;
+  _buff[2] = cosp / expp;
+  _buff[3] = sinp / expp;
   _buff[4] = p;
   _buff[5] = 1.0;
 }
@@ -65,13 +62,12 @@ void Basis0101::eval_derivative_on_window(
   double k = compute_k(alpha);
   double p = _tau * k * _s;
   double expp = std::exp(p);
-  double inv_expp = 1.0 / expp;
   double cosp = std::cos(p);
   double sinp = std::sin(p);
   _buff[0] = expp * cosp;
   _buff[1] = expp * sinp;
-  _buff[2] = cosp * inv_expp;
-  _buff[3] = sinp * inv_expp;
+  _buff[2] = cosp / expp;
+  _buff[3] = sinp / expp;
   _buff[4] = p;
   _buff[5] = 1.0;
 
